@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>贵阳3天旅游攻略</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://webapi.amap.com/maps?v=1.4.15&key=5f7c204f302a93c7f4c17c9d261b6e50"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+    
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background-color: #f8fafc;
+    }
+    
+    .hero-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+    
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    .card-img {
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    #map-container {
+      height: 500px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .day-tab {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .day-tab.active {
+      background-color: #667eea;
+      color: white;
+    }
+    
+    .day-content {
+      display: none;
+    }
+    
+    .day-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .weather-icon {
+      font-size: 2rem;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 英雄区域 -->
+  <section class="hero-section">
+    <div class="container mx-auto px-4">
+      <h1 class="text-4xl md:text-5xl font-bold mb-2">贵阳3天旅游攻略</h1>
+      <p class="text-lg md:text-xl mb-8">作者：王子涵</p>
+      <p class="text-xl md:text-2xl mb-8">2026年4月4日-4月6日</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <div class="bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full flex items-center">
+          <i class="fa fa-calendar-check-o weather-icon"></i>
+          <span>4月4日 多云 15-25°C</span>
+        </div>
+        <div class="bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full flex items-center">
+          <i class="fa fa-calendar-check-o weather-icon"></i>
+          <span>4月5日 晴 16-26°C</span>
+        </div>
+        <div class="bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full flex items-center">
+          <i class="fa fa-calendar-check-o weather-icon"></i>
+          <span>4月6日 多云 14-24°C</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行程规划 -->
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-8 text-center">行程规划</h2>
+      
+      <!-- 日期标签 -->
+      <div class="flex justify-center mb-8 border-b">
+        <div class="day-tab active px-8 py-4 font-medium" data-day="1">4月4日</div>
+        <div class="day-tab px-8 py-4 font-medium" data-day="2">4月5日</div>
+        <div class="day-tab px-8 py-4 font-medium" data-day="3">4月6日</div>
+      </div>
+      
+      <!-- 第一天 -->
+      <div class="day-content active" data-day="1">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h3 class="text-2xl font-semibold mb-4">第一天：市区经典景点</h3>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">1</div>
+                <div>
+                  <h4 class="font-medium text-lg">黔灵山公园</h4>
+                  <p class="text-gray-600">09:00-12:00</p>
+                  <p class="text-gray-500 mt-1">贵阳最著名的公园，有猴子、湖泊和寺庙，适合晨练和休闲。</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">2</div>
+                <div>
+                  <h4 class="font-medium text-lg">午餐</h4>
+                  <p class="text-gray-600">12:00-13:30</p>
+                  <p class="text-gray-500 mt-1">在黔灵山公园附近品尝贵阳特色小吃，如丝娃娃、肠旺面等。</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">3</div>
+                <div>
+                  <h4 class="font-medium text-lg">甲秀楼</h4>
+                  <p class="text-gray-600">14:00-16:00</p>
+                  <p class="text-gray-500 mt-1">贵阳标志性建筑，始建于明代，是观赏南明河景色的最佳地点。</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">4</div>
+                <div>
+                  <h4 class="font-medium text-lg">晚餐</h4>
+                  <p class="text-gray-600">18:00-20:00</p>
+                  <p class="text-gray-500 mt-1">在市区品尝贵州特色菜，如酸汤鱼、贵州牛肉粉等。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-2xl font-semibold mb-4">交通方式</h3>
+            <div class="bg-gray-50 p-6 rounded-lg">
+              <p class="mb-4"><i class="fa fa-car mr-2 text-blue-600"></i> 黔灵山公园 → 甲秀楼：打车约15分钟，费用约20元</p>
+              <p class="mb-4"><i class="fa fa-map-marker mr-2 text-green-600"></i> 住宿推荐：市中心附近，方便第二天出行</p>
+              <div class="mt-6">
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition" onclick="openAMap('106.692230,26.598319', '106.719721,26.571358')">
+                  <i class="fa fa-map-o mr-2"></i> 在高德地图查看路线
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 第二天 -->
+      <div class="day-content" data-day="2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h3 class="text-2xl font-semibold mb-4">第二天：文化体验</h3>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">1</div>
+                <div>
+                  <h4 class="font-medium text-lg">贵州省博物馆</h4>
+                  <p class="text-gray-600">09:30-12:00</p>
+                  <p class="text-gray-500 mt-1">了解贵州的历史文化和民族风情，馆藏丰富。</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">2</div>
+                <div>
+                  <h4 class="font-medium text-lg">午餐</h4>
+                  <p class="text-gray-600">12:00-13:30</p>
+                  <p class="text-gray-500 mt-1">在博物馆附近的餐厅用餐。</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">3</div>
+                <div>
+                  <h4 class="font-medium text-lg">观山湖公园</h4>
+                  <p class="text-gray-600">14:00-16:30</p>
+                  <p class="text-gray-500 mt-1">贵阳最大的城市公园，景色优美，适合散步和拍照。</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">4</div>
+                <div>
+                  <h4 class="font-medium text-lg">晚餐</h4>
+                  <p class="text-gray-600">18:00-20:00</p>
+                  <p class="text-gray-500 mt-1">在观山湖区品尝当地美食。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-2xl font-semibold mb-4">交通方式</h3>
+            <div class="bg-gray-50 p-6 rounded-lg">
+              <p class="mb-4"><i class="fa fa-car mr-2 text-blue-600"></i> 贵州省博物馆 → 观山湖公园：打车约10分钟，费用约15元</p>
+              <p class="mb-4"><i class="fa fa-map-marker mr-2 text-green-600"></i> 住宿推荐：观山湖区附近，环境优美</p>
+              <div class="mt-6">
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition" onclick="openAMap('106.642467,26.647605', '106.620000,26.650000')">
+                  <i class="fa fa-map-o mr-2"></i> 在高德地图查看路线
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 第三天 -->
+      <div class="day-content" data-day="3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h3 class="text-2xl font-semibold mb-4">第三天：自然景观</h3>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">1</div>
+                <div>
+                  <h4 class="font-medium text-lg">花溪公园</h4>
+                  <p class="text-gray-600">09:00-12:00</p>
+                  <p class="text-gray-500 mt-1">贵阳著名的自然公园，有清澈的溪流和茂密的植被。</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">2</div>
+                <div>
+                  <h4 class="font-medium text-lg">午餐</h4>
+                  <p class="text-gray-600">12:00-13:30</p>
+                  <p class="text-gray-500 mt-1">在花溪公园附近品尝当地特色小吃。</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">3</div>
+                <div>
+                  <h4 class="font-medium text-lg">青岩古镇</h4>
+                  <p class="text-gray-600">14:00-16:30</p>
+                  <p class="text-gray-500 mt-1">贵州四大古镇之一，保存完好的明清古建筑，适合漫步和购物。</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0">4</div>
+                <div>
+                  <h4 class="font-medium text-lg">返回市区</h4>
+                  <p class="text-gray-600">17:00-18:00</p>
+                  <p class="text-gray-500 mt-1">打车返回市区，结束愉快的贵阳之旅。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-2xl font-semibold mb-4">交通方式</h3>
+            <div class="bg-gray-50 p-6 rounded-lg">
+              <p class="mb-4"><i class="fa fa-car mr-2 text-blue-600"></i> 花溪公园 → 青岩古镇：打车约20分钟，费用约30元</p>
+              <p class="mb-4"><i class="fa fa-car mr-2 text-blue-600"></i> 青岩古镇 → 市区：打车约40分钟，费用约60元</p>
+              <div class="mt-6">
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition" onclick="openAMap('106.690000,26.430000', '106.620000,26.380000')">
+                  <i class="fa fa-map-o mr-2"></i> 在高德地图查看路线
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 景区卡片 -->
+  <section class="py-12 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-8 text-center">景点介绍</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 黔灵山公园 -->
+        <div class="card bg-white rounded-lg overflow-hidden shadow-md">
+          <img src="http://store.is.autonavi.com/showpic/0e34d058d9b2d80d70fcae80eef5e7ce" alt="黔灵山公园" class="card-img w-full">
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">黔灵山公园</h3>
+            <div class="flex items-center mb-4">
+              <div class="flex text-yellow-400">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star-half-o"></i>
+              </div>
+              <span class="ml-2 text-gray-600">4.9分</span>
+            </div>
+            <p class="text-gray-600 mb-4">贵阳最著名的公园，有猴子、湖泊和寺庙，适合晨练和休闲。</p>
+            <div class="flex items-center text-sm text-gray-500">
+              <i class="fa fa-clock-o mr-2"></i>
+              <span>开放时间：07:00-20:00</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 甲秀楼 -->
+        <div class="card bg-white rounded-lg overflow-hidden shadow-md">
+          <img src="http://aos-cdn-image.amap.com/sns/ugccomment/e3866bc8-15e5-4dac-9cd6-f3f57f250222.jpg" alt="甲秀楼" class="card-img w-full">
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">甲秀楼</h3>
+            <div class="flex items-center mb-4">
+              <div class="flex text-yellow-400">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <span class="ml-2 text-gray-600">4.8分</span>
+            </div>
+            <p class="text-gray-600 mb-4">贵阳标志性建筑，始建于明代，是观赏南明河景色的最佳地点。</p>
+            <div class="flex items-center text-sm text-gray-500">
+              <i class="fa fa-clock-o mr-2"></i>
+              <span>开放时间：09:00-17:00</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 贵州省博物馆 -->
+        <div class="card bg-white rounded-lg overflow-hidden shadow-md">
+          <img src="http://store.is.autonavi.com/showpic/fc943e49e87e9344014a27ca04d9ea8e" alt="贵州省博物馆" class="card-img w-full">
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">贵州省博物馆</h3>
+            <div class="flex items-center mb-4">
+              <div class="flex text-yellow-400">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star-half-o"></i>
+              </div>
+              <span class="ml-2 text-gray-600">4.8分</span>
+            </div>
+            <p class="text-gray-600 mb-4">了解贵州的历史文化和民族风情，馆藏丰富。</p>
+            <div class="flex items-center text-sm text-gray-500">
+              <i class="fa fa-clock-o mr-2"></i>
+              <span>开放时间：09:00-16:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 地图展示 -->
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-8 text-center">旅游路线地图</h2>
+      <div id="map-container" class="shadow-lg"></div>
+    </div>
+  </section>
+
+  <!-- 底部信息 -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4">
+      <div class="text-center">
+        <h3 class="text-xl font-semibold mb-4">贵阳3天旅游攻略</h3>
+        <p class="mb-4">2026年4月4日-4月6日</p>
+        <p class="text-gray-400">祝您旅途愉快！</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 初始化地图
+    var map = new AMap.Map('map-container', {
+      zoom: 12,
+      center: [106.692230, 26.598319],
+      resizeEnable: true
+    });
+    
+    // 添加标记点
+    var markers = [
+      {
+        position: [106.692230, 26.598319],
+        title: '黔灵山公园',
+        content: '贵阳最著名的公园，有猴子、湖泊和寺庙'
+      },
+      {
+        position: [106.719721, 26.571358],
+        title: '甲秀楼',
+        content: '贵阳标志性建筑，始建于明代'
+      },
+      {
+        position: [106.642467, 26.647605],
+        title: '贵州省博物馆',
+        content: '了解贵州的历史文化和民族风情'
+      },
+      {
+        position: [106.620000, 26.650000],
+        title: '观山湖公园',
+        content: '贵阳最大的城市公园，景色优美'
+      },
+      {
+        position: [106.690000, 26.430000],
+        title: '花溪公园',
+        content: '贵阳著名的自然公园，有清澈的溪流'
+      },
+      {
+        position: [106.620000, 26.380000],
+        title: '青岩古镇',
+        content: '贵州四大古镇之一，保存完好的明清古建筑'
+      }
+    ];
+    
+    // 绘制路线
+    var path = [
+      [106.692230, 26.598319], // 黔灵山公园
+      [106.719721, 26.571358], // 甲秀楼
+      [106.642467, 26.647605], // 贵州省博物馆
+      [106.620000, 26.650000], // 观山湖公园
+      [106.690000, 26.430000], // 花溪公园
+      [106.620000, 26.380000]  // 青岩古镇
+    ];
+    
+    // 添加标记
+    markers.forEach(function(marker) {
+      var marker = new AMap.Marker({
+        position: marker.position,
+        title: marker.title,
+        map: map
+      });
+      
+      var infoWindow = new AMap.InfoWindow({
+        content: '<h3>' + marker.title + '</h3><p>' + marker.content + '</p>',
+        offset: new AMap.Pixel(0, -30)
+      });
+      
+      marker.on('click', function() {
+        infoWindow.open(map, marker.getPosition());
+      });
+    });
+    
+    // 绘制路线
+    var polyline = new AMap.Polyline({
+      path: path,
+      strokeColor: '#667eea',
+      strokeWeight: 4,
+      strokeOpacity: 0.8,
+      map: map
+    });
+    
+    // 日期标签切换
+    document.querySelectorAll('.day-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        var day = this.getAttribute('data-day');
+        
+        // 移除所有活动状态
+        document.querySelectorAll('.day-tab').forEach(function(t) {
+          t.classList.remove('active');
+        });
+        document.querySelectorAll('.day-content').forEach(function(c) {
+          c.classList.remove('active');
+        });
+        
+        // 添加当前活动状态
+        this.classList.add('active');
+        document.querySelector('.day-content[data-day="' + day + '"]').classList.add('active');
+      });
+    });
+    
+    // 打开高德地图
+    function openAMap(start, end) {
+      var url = 'https://uri.amap.com/navigation?from=' + start + '&to=' + end + '&mode=driving&policy=1';
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
